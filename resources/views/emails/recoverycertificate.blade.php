@@ -1,5 +1,5 @@
 <p>Estimado/a {{$inscription->userData->name}},</p>
-<p>Gracias por haber sido parte de PROEDUCAR 2026</p>
+<p>Gracias por haber sido parte de PROEDUCAR 2027</p>
 <p>
     Compartimos en este enlace los materiales del evento:<a href="https://drive.google.com/drive/folders/1Dx_4sotOKuQJEGJY9GpScGT04kKP30JW?usp=sharing"> Link a materiales</a>
 </p>

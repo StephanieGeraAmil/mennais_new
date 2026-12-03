@@ -3,7 +3,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="utf-8">
     <meta name="keywords" content="Cosmos, Read what our customers say, ​View our work, discover more about us, read more of our stories, explore our archive or get in touch., How We Work, ​Uncover and meet customer needs., ​Want your brand to stand above the rest?, Get in touch">
-    <meta name="description" content="PROEDUCAR 2026 - COMUNIDADES QUE CUIDAN">
+    <meta name="description" content="PROEDUCAR 2027 - EDUCAR DESDE EL CUIDADO">
     <title>Inicio</title>
     <link rel="stylesheet" href="/css/nicepage.css" media="screen">
 <link rel="stylesheet" href="/css/index.css" media="screen">
@@ -22,7 +22,7 @@
 }</script>
     <meta name="theme-color" content="#ddd6f3">
     <meta property="og:title" content="Inicio">
-    <meta property="og:description" content="PROEDUCAR 2026 - COMUNIDADES QUE CUIDAN">
+    <meta property="og:description" content="PROEDUCAR 2027 - EDUCAR DESDE EL CUIDADO">
     <meta property="og:type" content="website">
   <meta data-intl-tel-input-cdn-path="intlTelInput/"></head>
   <body data-home-page="Inicio.html" data-home-page-title="Inicio" data-path-to-root="./" data-include-products="false" class="u-body u-stick-footer u-xl-mode" data-lang="es"> 
@@ -44,8 +44,8 @@
                 <div class="u-layout-row">
                   <div class="u-container-style u-layout-cell u-shape-rectangle u-size-60 u-layout-cell-2">
                     <div class="u-container-layout u-container-layout-2">
-                      <h2 class="u-align-center u-custom-font u-font-raleway u-text u-text-palette-1-dark-2 u-text-1">PROEDUCAR 2026</h2>
-                      <h1 class="u-align-center u-custom-font u-font-raleway u-text u-text-palette-1-dark-2 u-title u-text-2">COMUNIDADES QUE CUIDAN</h1>
+                      <h2 class="u-align-center u-custom-font u-font-raleway u-text u-text-palette-1-dark-2 u-text-1">PROEDUCAR 2027</h2>
+                      <h1 class="u-align-center u-custom-font u-font-raleway u-text u-text-palette-1-dark-2 u-title u-text-2">EDUCAR DESDE EL CUIDADO</h1>
                
                     </div>
                   </div>
