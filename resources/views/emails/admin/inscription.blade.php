@@ -20,6 +20,19 @@
             <td>Tipo</td>
             <td>{{$inscription->type->text()}}</td>
         </tr>
+            <tr>
+            <td>Institución</td>
+            <td>{{$inscription->userData->institution_name}}</td>
+            <td>{{$inscription->userData->institution_type}}</td>
+        </tr>
+            </tr>
+        <tr>
+            <td>Rol que desempeña</td>
+            <td>{{$inscription->userData->user_rol}}</td>
+        </tr>
+          <td>Ciudad</td>
+            <td>{{$inscription->userData->city}}</td>
+        </tr>
         {{-- <tr>
             <td>Monto</td>
             <td>{{$inscription->payment->amount_deposited}}</td>
