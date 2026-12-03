@@ -58,8 +58,8 @@
                     name="type"
                     class="u-input u-input-rectangle"
                 >
-                    <option value="hibrido" {{ old('institution_type') == 'hibrido' ? 'selected' : '' }}>Completa</option>
-                    <option value="virtual" {{ old('institution_type') == 'virtual' ? 'selected' : '' }}>Virtual</option>
+                    <option value="hibrido" {{ old('inscription_type') == 'hibrido' ? 'selected' : '' }}>Completa</option>
+                    <option value="virtual" {{ old('inscription_type') == 'virtual' ? 'selected' : '' }}>Virtual</option>
                     
                 </select>
                 <svg
@@ -154,11 +154,17 @@
                     name="institution_type"
                     class="u-input u-input-rectangle"
                 >
-                    <option value="Educación Inicial" {{ old('institution_type') == 'Educación Inicial' ? 'selected' : '' }}>Educación Inicial</option>
+                    {{-- <option value="Educación Inicial" {{ old('institution_type') == 'Educación Inicial' ? 'selected' : '' }}>Educación Inicial</option>
                     <option value="Primaria" {{ old('institution_type') == 'Primaria' ? 'selected' : '' }}>Primaria</option>
                     <option value="Secundaria" {{ old('institution_type') == 'Secundaria' ? 'selected' : '' }}>Secundaria</option>
                     <option value="Equipo Directivo" {{ old('institution_type') == 'Equipo Directivo' ? 'selected' : '' }}>Equipo Directivo</option>
-                    <option value="Otro" {{ old('institution_type') == 'Otro' ? 'selected' : '' }}>Otro</option>
+                    <option value="Otro" {{ old('institution_type') == 'Otro' ? 'selected' : '' }}>Otro</option> --}}
+
+                    <option value="docente_educador" {{ old('institution_type') == 'docente_educador' ? 'selected' : '' }}>Docente/ Educador</option>
+                    <option value="director_ciclo" {{ old('institution_type') == 'director de ciclo' ? 'selected' : '' }}>Director de ciclo</option>
+                    <option value="⁠director_general" {{ old('institution_type') == '⁠director_general' ? 'selected' : '' }}>Di⁠rector general</option>
+                    <option value="coordinador_área" {{ old('institution_type') == 'coordinador de área' ? 'selected' : '' }}>Coordinador de área</option>
+                    <option value="otro" {{ old('institution_type') == 'otro' ? 'selected' : '' }}>Otro</option>
                 </select>
                 <svg
                     class="u-caret u-caret-svg"

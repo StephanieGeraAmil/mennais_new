@@ -112,12 +112,17 @@
                     name="institution_type"
                     class="u-input u-input-rectangle"
                 >
-                    <option value="Inicial" {{ old('institution_type') == 'Inicial' ? 'selected' : '' }}>Dir. Inicial/Maternal</option>
+                    {{-- <option value="Inicial" {{ old('institution_type') == 'Inicial' ? 'selected' : '' }}>Dir. Inicial/Maternal</option>
                     <option value="Primaria" {{ old('institution_type') == 'Primaria' ? 'selected' : '' }}>Dir. Primaria</option>
                     <option value="Secundaria" {{ old('institution_type') == 'Secundaria' ? 'selected' : '' }}>Dir. Secundaria</option>
                     <option value="General" {{ old('institution_type') == 'General' ? 'selected' : '' }}>Dir. General</option>
                      <option value="Coordinador" {{ old('institution_type') == 'Coordinador' ? 'selected' : '' }}>Coordinador de área</option>
-                    <option value="Otro" {{ old('institution_type') == 'Otro' ? 'selected' : '' }}>Otro</option>
+                    <option value="Otro" {{ old('institution_type') == 'Otro' ? 'selected' : '' }}>Otro</option> --}}
+                     <option value="docente_educador" {{ old('institution_type') == 'docente_educador' ? 'selected' : '' }}>Docente/ Educador</option>
+                    <option value="director_ciclo" {{ old('institution_type') == 'director de ciclo' ? 'selected' : '' }}>Director de ciclo</option>
+                    <option value="⁠director_general" {{ old('institution_type') == '⁠director_general' ? 'selected' : '' }}>Di⁠rector general</option>
+                    <option value="coordinador_área" {{ old('institution_type') == 'coordinador de área' ? 'selected' : '' }}>Coordinador de área</option>
+                    <option value="otro" {{ old('institution_type') == 'otro' ? 'selected' : '' }}>Otro</option>
                 </select>
                 <svg
                     class="u-caret u-caret-svg"
