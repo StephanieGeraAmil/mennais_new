@@ -145,13 +145,13 @@
                 </svg>
             </div>
         </div>
-        <div class="u-form-group u-form-select u-form-group-6">
+       <div class="u-form-group u-form-select u-form-group-6">
             <label for="select-c689" class="u-label"
                 >Tipo de Institución</label
             >
             <div class="u-form-select-wrapper">
                     <select id="institution_type" name="institution_type"
-                            class="u-border-2 u-border-grey-5 u-grey-5 u-input u-input-rectangle u-radius-10">
+                           class="u-input u-input-rectangle">
                         <option value="colegio" {{ old('institution_type') == 'colegio' ? 'selected' : '' }}>Colegio</option>
                         <option value="obra_social " {{ old('institution_type') == 'obra_social' ? 'selected' : '' }}>Obra social </option>
                         <option value="otro" {{ old('institution_type') == 'otro' ? 'selected' : '' }}>Otro</option>
