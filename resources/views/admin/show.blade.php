@@ -150,7 +150,7 @@
                                             <option value="director_ciclo" {{ old('institution_type', $inscription->userData->institution_type) == 'director_ciclo' ? 'selected' : '' }}>Director de ciclo</option>
                                             <option value="⁠director_general" {{ old('institution_type', $inscription->userData->institution_type) == '⁠director_general' ? 'selected' : '' }}>Di⁠rector general</option>
                                             <option value="coordinador_área" {{ old('institution_type', $inscription->userData->institution_type) == 'coordinador_área' ? 'selected' : '' }}>Coordinador de área</option>
-                                            <option value="Otro" {{ old('institution_type', $inscription->userData->institution_type) == 'Otro' ? 'selected' : '' }}>Otro</option>
+                                            <option value="otro" {{ old('institution_type', $inscription->userData->institution_type) == 'otro' ? 'selected' : '' }}>Otro</option>
 
 
 
