@@ -2,8 +2,8 @@
 <p>Te reenviamos la información para acceder al evento:</p>
 @if ($inscription->type === \App\Enums\InscriptionTypeEnum::HIBRIDO)
 {{-- <p>Jornada Presencial:</p> --}}
-<p>Jueves 16 de julio 08:00 h</p>
-<p>Universidad Católica del Uruguay</p>
+<p>Jueves 18 de febrero 8:15 a 17:15 h</p>
+<p>COLEGIO LA MENNAIS</p>
 <p>
     <img src="{!!$message->embedData(QrCode::format('png')->generate($inscription->qrUrl()), 'QrCode.png', 'image/png')!!}">
 </p>

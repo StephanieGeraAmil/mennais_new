@@ -46,7 +46,7 @@
 </head>
 <body >
     <div style="width:934px; margin-top:200px; text-align:right">
-        Montevideo, 16 de julio de 2026
+        Montevideo, 18 de febrero de 2026
         </div>
     <div style="margin-left:80px; margin-top:49px">
         Se certifica que:
@@ -61,7 +61,7 @@
   
     </div> --}}
      <div style="width:85%;margin-left:80px; margin-top:10px;text-align:center;">
-       Ha participado de PROEDUCAR 2027 - EDUCAR DESDE EL CUIDADO:<BR/> El bienestar como Derecho Humano <BR/>organizado por AUDEC, el día 16 de julio de 2026 de 8:30 a 16:45 h.
+       Ha participado de PROEDUCAR 2027 - EDUCAR DESDE EL CUIDADO:<BR/> El bienestar como Derecho Humano <BR/>organizado por AUDEC, el día 18 de febrero de 2026 de 8:15 a 17:15 h.
  
     </div>
 </body>
