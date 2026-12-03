@@ -30,6 +30,7 @@ class SimpleInscriptionRequest extends FormRequest
             'amount_deposited'=>'nullable|numeric',
             'institution_name'=>'string|max:255',
             'institution_type'=>'string|max:255',
+            'user_rol'=>'string|max:255',
             'type' =>  new Enum(InscriptionTypeEnum::class)
         ];
     }

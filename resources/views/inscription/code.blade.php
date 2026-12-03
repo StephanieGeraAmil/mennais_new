@@ -25,7 +25,8 @@ Inscripción Indivudual
                     @error('email')  El campo email no es correcto.<br/>  @enderror
                     @error('phone') El campo teléfono no es correcto.<br/> @enderror
                     @error('institution_name') El campo institución no es correcto.<br/> @enderror
-                    @error('institution_type') El campo rol dentro de la institucion no es correcto.<br/> @enderror
+                    @error('user_rol') El campo rol dentro de la institucion no es correcto.<br/> @enderror
+                     @error('institution_type') El campo tipo de institucion no es correcto.<br/> @enderror
                     @error('city') El campo ciudad no es correcto.<br/> @enderror
                     @error('code') El código no es correcto, por favor contacte con la administración.<br/> @enderror                                        
                 </h5>                         

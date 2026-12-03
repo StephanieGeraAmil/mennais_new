@@ -137,7 +137,7 @@
                               
 
                                         <div class="flex items-center border-b py-2 w-100">
-                                            <select id="institution_type" name="institution_type"
+                                            <select id="user_rol" name="user_rol"
                                                 class="u-border-2 u-border-grey-5 u-grey-5 u-input u-input-rectangle u-radius-10">
                                           {{-- <option value="Inicial" {{ old('institution_type', $inscription->userData->institution_type) == 'Inicial' ? 'selected' : '' }}>Dir. Inicial/Maternal</option>
                                             <option value="Primaria" {{ old('institution_type', $inscription->userData->institution_type) == 'Primaria' ? 'selected' : '' }}>Dir. Primaria</option>
@@ -146,14 +146,24 @@
                                             <option value="Coordinador" {{ old('institution_type', $inscription->userData->institution_type) == 'Coordinador' ? 'selected' : '' }}>Coordinador de área</option>
                                             <option value="Otro" {{ old('institution_type', $inscription->userData->institution_type) == 'Otro' ? 'selected' : '' }}>Otro</option> --}}
 
-                                            <option value="docente_educador" {{ old('institution_type', $inscription->userData->institution_type) == 'docente_educador' ? 'selected' : '' }}>Docente/ Educador</option>
-                                            <option value="director_ciclo" {{ old('institution_type', $inscription->userData->institution_type) == 'director_ciclo' ? 'selected' : '' }}>Director de ciclo</option>
-                                            <option value="⁠director_general" {{ old('institution_type', $inscription->userData->institution_type) == '⁠director_general' ? 'selected' : '' }}>Di⁠rector general</option>
-                                            <option value="coordinador_área" {{ old('institution_type', $inscription->userData->institution_type) == 'coordinador_área' ? 'selected' : '' }}>Coordinador de área</option>
+                                            <option value="docente_educador" {{ old('user_rol', $inscription->userData->user_rol) == 'docente_educador' ? 'selected' : '' }}>Docente/ Educador</option>
+                                            <option value="director_ciclo" {{ old('user_rol', $inscription->userData->user_rol) == 'director_ciclo' ? 'selected' : '' }}>Director de ciclo</option>
+                                            <option value="⁠director_general" {{ old('user_rol', $inscription->userData->user_rol) == '⁠director_general' ? 'selected' : '' }}>Di⁠rector general</option>
+                                            <option value="coordinador_área" {{ old('user_rol', $inscription->userData->user_rol) == 'coordinador_área' ? 'selected' : '' }}>Coordinador de área</option>
+                                            <option value="otro" {{ old('user_rol', $inscription->userData->user_rol) == 'otro' ? 'selected' : '' }}>Otro</option>
+
+
+
+                                            </select>
+                                        </div>
+                
+
+                                              <div class="flex items-center border-b py-2 w-100">
+                                            <select id="institution_type" name="institution_type"
+                                                class="u-border-2 u-border-grey-5 u-grey-5 u-input u-input-rectangle u-radius-10">
+                                            <option value="colegio" {{ old('institution_type', $inscription->userData->institution_type) == 'colegio' ? 'selected' : '' }}>Colegio</option>
+                                            <option value="obra_social " {{ old('institution_type', $inscription->userData->institution_type) == 'obra_social' ? 'selected' : '' }}>Obra social </option>
                                             <option value="otro" {{ old('institution_type', $inscription->userData->institution_type) == 'otro' ? 'selected' : '' }}>Otro</option>
-
-
-
                                             </select>
                                         </div>
 

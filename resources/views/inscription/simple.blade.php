@@ -109,7 +109,7 @@
             <div class="u-form-select-wrapper">
                 <select
                     id="select-c689"
-                    name="institution_type"
+                    name="user_rol"
                     class="u-input u-input-rectangle"
                 >
                     {{-- <option value="Inicial" {{ old('institution_type') == 'Inicial' ? 'selected' : '' }}>Dir. Inicial/Maternal</option>
@@ -145,7 +145,38 @@
                 </svg>
             </div>
         </div>
-
+        <div class="u-form-group u-form-select u-form-group-6">
+            <label for="select-c689" class="u-label"
+                >Tipo de Institución</label
+            >
+            <div class="u-form-select-wrapper">
+                    <select id="institution_type" name="institution_type"
+                                                class="u-border-2 u-border-grey-5 u-grey-5 u-input u-input-rectangle u-radius-10">
+                                            <option value="colegio" {{ old('institution_type', $inscription->userData->institution_type) == 'colegio' ? 'selected' : '' }}>Colegio</option>
+                                            <option value="obra_social " {{ old('institution_type', $inscription->userData->institution_type) == 'obra_social' ? 'selected' : '' }}>Obra social </option>
+                                            <option value="otro" {{ old('institution_type', $inscription->userData->institution_type) == 'otro' ? 'selected' : '' }}>Otro</option>
+                     </select>
+                <svg
+                    class="u-caret u-caret-svg"
+                    version="1.1"
+                    id="Layer_1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                    x="0px"
+                    y="0px"
+                    width="16px"
+                    height="16px"
+                    viewBox="0 0 16 16"
+                    style="fill: currentColor"
+                    xml:space="preserve"
+                >
+                    <polygon
+                        class="st0"
+                        points="8,12 2,4 14,4 "
+                    ></polygon>
+                </svg>
+            </div>
+        </div>
         <div class="u-form-group u-form-select u-form-group-6">
             <label for="ciudad-072d" class="u-label"
                 >Ciudad</label

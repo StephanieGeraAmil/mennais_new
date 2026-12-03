@@ -108,6 +108,7 @@ public function joinStore(Request $request, $id)
         'document' => 'nullable|string',
         'institution_name' => 'nullable|string',
         'institution_type' => 'nullable|string',
+         'user_rol'=>'string|max:255'
 
     ]);
 
@@ -143,6 +144,7 @@ public function joinStore(Request $request, $id)
                 'email' => $validated_data['email'],
                 'institution_name' => Arr::get($validated_data, 'institution_name'),
                 'institution_type' => Arr::get($validated_data, 'institution_type'),
+                'user_rol' => Arr::get($validated_data, 'user_rol'),
             ]);
 
          

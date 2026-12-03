@@ -21,7 +21,8 @@ class UserData extends Model
         'extra',   
         'city',  
         'institution_name',
-        'institution_type',     
+        'institution_type', 
+        'user_rol',
     ];
 
     protected $casts = ['extra'=>'array'];

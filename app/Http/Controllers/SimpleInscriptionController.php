@@ -70,6 +70,7 @@ class SimpleInscriptionController extends Controller
             'city'=>$validated_data['city'],
             'institution_name'=>$validated_data['institution_name'],
             'institution_type'=>$validated_data['institution_type'],
+            'user_rol'=>$validated_data['user_rol'],
         ]);
         
         
