@@ -170,7 +170,7 @@
             <div class="u-clearfix u-sheet u-sheet-1">
 
                     <h5 class="u-text u-text-default u-text-1">
-                        Usted no figura acreditado, por favor comuníquese con nosotros al teléfono <a href="tel:24099899">2409 9899</a>, al mail <a href="mailto:secretaria@audec.edu.uy?subject=Solicitud%20de%20Certificado"  >secretaria@audec.edu.uy</a>
+                        Usted no figura acreditado, por favor comuníquese con nosotros al teléfono <a href="tel:29000199">2900 0199 - 098 000 243</a>, al mail <a href="mailto:secretaria@audec.edu.uy?subject=Solicitud%20de%20Certificado"  >secretaria@audec.edu.uy</a>
                     </h5>                         
 
             </div>
@@ -186,7 +186,7 @@
             <label for="document-072d" class="u-label">Cédula de Identidad</label>
             <input
                 type="text"
-                placeholder="(1234567-8)"
+                placeholder="12345678"
                 id="document-072d"
                 name="document"
                 class="u-input u-input-rectangle"
