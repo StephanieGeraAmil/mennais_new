@@ -32,6 +32,7 @@ class SimpleInscriptionController extends Controller
         if (env('PRESENCIAL_SPOTS', false)) {
             try {
                 $spots = Inscription::where('type', InscriptionTypeEnum::PRESENCIAL)->count();
+                dd($spots);
                 if ($spots >= env('PRESENCIAL_SPOTS')) {
                     session()->flash('msg', 'Lo sentimos, no hay más cupos disponibles para la inscripción presencial.');
                     return redirect('/simple_inscription');
@@ -40,6 +41,7 @@ class SimpleInscriptionController extends Controller
                 Log::error("Error checking presencial spots: ".$th);
             }
         }
+         dd($env('PRESENCIAL_SPOTS', false));
         $validated_data = $request->validated();
 
         $clean_name = preg_replace('/[^A-Za-z0-9\-]/', '_', $request->get('name'));
