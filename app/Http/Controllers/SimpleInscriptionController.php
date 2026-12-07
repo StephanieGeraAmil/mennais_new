@@ -6,6 +6,7 @@ use App\Http\Requests\SimpleInscriptionRequest;
 use App\Mail\AdminInscriptionMail;
 use App\Mail\FacetofaceInscriptionMail;
 use App\Models\Inscription;
+use App\Models\GroupInscription;
 use App\Models\Payment;
 use App\Models\UserData;
 use App\Models\Attendance; 
@@ -30,20 +31,30 @@ class SimpleInscriptionController extends Controller
   
         if (env('PRESENCIAL_SPOTS', false)) {
             try {
-                $spots = Inscription::where('type', InscriptionTypeEnum::HIBRIDO)->count();
+                 // Individual presencial inscriptions
+                $individualSpots = Inscription::where(
+                    'type',
+                    InscriptionTypeEnum::PRESENCIAL->value
+                )->count();
 
-                // dd([
-                //     'All inscriptions' => Inscription::count(),
-                //     'Types in database' => Inscription::select('type')
-                //         ->distinct()
-                //         ->pluck('type'),
-                //     'Presencial enum' => InscriptionTypeEnum::HIBRIDO,
-                //     ]);
+                // Hybrid spots purchased through group inscriptions
+                $groupSpots = GroupInscription::sum('quantity_hybrid_avaiable');
 
-                if ($spots >= env('PRESENCIAL_SPOTS')) {
-                    session()->flash('msg', 'Lo sentimos, no hay más cupos disponibles para la inscripción presencial.');
+                // Total occupied spots
+                $occupiedSpots = $individualSpots + $groupSpots;
+
+                // Maximum capacity
+                $maxSpots =env('PRESENCIAL_SPOTS');
+
+                if ($occupiedSpots >= $maxSpots) {
+                    session()->flash(
+                        'msg',
+                        'Lo sentimos, no hay más cupos disponibles.'
+                    );
+
                     return redirect('/simple_inscription');
                 }
+
             } catch (\Throwable $th) {
                 Log::error("Error checking presencial spots: ".$th);
             }
