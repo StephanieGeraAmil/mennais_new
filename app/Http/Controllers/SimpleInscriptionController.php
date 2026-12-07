@@ -39,13 +39,19 @@ class SimpleInscriptionController extends Controller
 
                 // Hybrid spots purchased through group inscriptions
                 $groupSpots = GroupInscription::sum('quantity_hybrid_avaiable');
-
+           
                 // Total occupied spots
                 $occupiedSpots = $individualSpots + $groupSpots;
 
                 // Maximum capacity
                 $maxSpots =env('PRESENCIAL_SPOTS');
-
+                dd([
+                    'individualSpots' => $individualSpots,
+                    'groupSpots' => $groupSpots,
+                    'occupiedSpots' => $occupiedSpots,
+                    'maxSpots' => $maxSpots,
+                    'remainingSpots' => $maxSpots - $occupiedSpots,
+                ]);
                 if ($occupiedSpots >= $maxSpots) {
                     session()->flash(
                         'msg',
