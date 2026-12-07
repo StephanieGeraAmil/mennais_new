@@ -30,15 +30,15 @@ class SimpleInscriptionController extends Controller
   
         if (env('PRESENCIAL_SPOTS', false)) {
             try {
-                $spots = Inscription::where('type', InscriptionTypeEnum::PRESENCIAL)->count();
+                $spots = Inscription::where('type', InscriptionTypeEnum::HIBRIDO)->count();
 
-                dd([
-                    'All inscriptions' => Inscription::count(),
-                    'Types in database' => Inscription::select('type')
-                        ->distinct()
-                        ->pluck('type'),
-                    'Presencial enum' => InscriptionTypeEnum::PRESENCIAL,
-                    ]);
+                // dd([
+                //     'All inscriptions' => Inscription::count(),
+                //     'Types in database' => Inscription::select('type')
+                //         ->distinct()
+                //         ->pluck('type'),
+                //     'Presencial enum' => InscriptionTypeEnum::HIBRIDO,
+                //     ]);
 
                 if ($spots >= env('PRESENCIAL_SPOTS')) {
                     session()->flash('msg', 'Lo sentimos, no hay más cupos disponibles para la inscripción presencial.');
@@ -106,7 +106,7 @@ class SimpleInscriptionController extends Controller
                     'inscription_id' => $inscription->id,
                     'date' => Carbon::now(),
                     'user_id' => 0,
-                    'type' => InscriptionTypeEnum::PRESENCIAL
+                    'type' => InscriptionTypeEnum::HIBRIDO
                 ]);
                
              return view('welcomePresencial')->with('userData', $inscription->userData);
