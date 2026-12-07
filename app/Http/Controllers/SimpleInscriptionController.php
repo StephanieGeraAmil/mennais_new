@@ -27,7 +27,10 @@ class SimpleInscriptionController extends Controller
     public function simpleInscriptionStore(SimpleInscriptionRequest $request)
     {
     
-     
+     dd([
+    'PRESENCIAL_SPOTS' => env('PRESENCIAL_SPOTS'),
+    'Type' => gettype(env('PRESENCIAL_SPOTS')),
+]);
        
         if (env('PRESENCIAL_SPOTS', false)) {
             try {
