@@ -34,7 +34,7 @@ class SimpleInscriptionController extends Controller
                  // Individual presencial inscriptions
                 $individualSpots = Inscription::where(
                     'type',
-                    InscriptionTypeEnum::PRESENCIAL->value
+                    InscriptionTypeEnum::HIBRIDO->value
                 )->count();
 
                 // Hybrid spots purchased through group inscriptions
@@ -45,13 +45,13 @@ class SimpleInscriptionController extends Controller
 
                 // Maximum capacity
                 $maxSpots =env('PRESENCIAL_SPOTS');
-                dd([
-                    'individualSpots' => $individualSpots,
-                    'groupSpots' => $groupSpots,
-                    'occupiedSpots' => $occupiedSpots,
-                    'maxSpots' => $maxSpots,
-                    'remainingSpots' => $maxSpots - $occupiedSpots,
-                ]);
+                // dd([
+                //     'individualSpots' => $individualSpots,
+                //     'groupSpots' => $groupSpots,
+                //     'occupiedSpots' => $occupiedSpots,
+                //     'maxSpots' => $maxSpots,
+                //     'remainingSpots' => $maxSpots - $occupiedSpots,
+                // ]);
                 if ($occupiedSpots >= $maxSpots) {
                     session()->flash(
                         'msg',
