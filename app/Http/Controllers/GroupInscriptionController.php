@@ -242,7 +242,7 @@ public function joinStore(Request $request, $id)
                         'Lo sentimos, no hay más cupos disponibles para e evento presencial.'
                     );
 
-                    return redirect('/simple_inscription');
+                    return redirect('/group_inscription');
                 }else if ($requestedSpots > $remainingSpots) {
                     session()->flash(
                         'msg',
@@ -250,7 +250,7 @@ public function joinStore(Request $request, $id)
                         ' cupos presenciales disponibles.'
                     );
 
-                    return redirect('/simple_inscription');
+                    return redirect('/group_inscription');
                 }
 
             } catch (\Throwable $th) {
