@@ -26,31 +26,22 @@ class SimpleInscriptionController extends Controller
     
     public function simpleInscriptionStore(SimpleInscriptionRequest $request)
     {
-    //  dd($request->all());
+    
+     
+       
+        if (env('PRESENCIAL_SPOTS', false)) {
+            try {
+                $spots = Inscription::where('type', InscriptionTypeEnum::PRESENCIAL)->count();
+                if ($spots >= env('PRESENCIAL_SPOTS')) {
+                    session()->flash('msg', 'Lo sentimos, no hay más cupos disponibles para la inscripción presencial.');
+                    return redirect('/simple_inscription');
+                }
+            } catch (\Throwable $th) {
+                Log::error("Error checking presencial spots: ".$th);
+            }
+        }
         $validated_data = $request->validated();
-        // dd($validated_data);
-        $clean_name = preg_replace('/[^A-Za-z0-9\-]/', '_', $request->get('name'));
-        //   $payment = null;
-        // if(isset($validated_data['payment_file'])){
-        //     $image_name = Carbon::now()->format('dmyHis')."_".$clean_name.".".$request->payment_file->extension();
 
-        // $request->payment_file->move(public_path('images'),$image_name);        
-        
-        // $payment = Payment::create([
-        //     'url_payment'=>"/images/".$image_name,
-        //     'amount_deposited'=>$validated_data['amount'] ?? 0,
-        //     'reference'=>$validated_data['payment_ref'] ?? ""
-        // ]);
-        // }  
-               /**
-        * Create Payment
-        */
-//         dd([
-//     'has_file' => $request->hasFile('payment_file'),
-//     'file' => $request->file('payment_file'),
-//     'amount_deposited' => $request->input('amount_deposited'),
-//     'validated' => $validated_data,
-// ]);
         $clean_name = preg_replace('/[^A-Za-z0-9\-]/', '_', $request->get('name'));
         $image_name = Carbon::now()->format('dmyHis')."_".$clean_name.".".$request->payment_file->extension();
         $request->payment_file->move(public_path('images'),$image_name);        
