@@ -213,6 +213,7 @@ public function joinStore(Request $request, $id)
     public function groupInscriptionStore(GroupInscriptionRequest $request)
 
     {
+          $validated_data = $request->all();
         try{
         //checking is there are spots available for the selected presencial inscriptions
          if (Arr::get($validated_data, 'quantity_hybrid',0)>0  && env('PRESENCIAL_SPOTS', false)) {
@@ -259,7 +260,7 @@ public function joinStore(Request $request, $id)
 
         Log::info('********************************************************');
         DB::beginTransaction();
-        $validated_data = $request->all();
+      
         /**
         * Create Payment
         */
