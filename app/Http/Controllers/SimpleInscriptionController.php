@@ -27,15 +27,19 @@ class SimpleInscriptionController extends Controller
     public function simpleInscriptionStore(SimpleInscriptionRequest $request)
     {
     
-     dd([
-    'PRESENCIAL_SPOTS' => env('PRESENCIAL_SPOTS'),
-    'Type' => gettype(env('PRESENCIAL_SPOTS')),
-]);
-       
+  
         if (env('PRESENCIAL_SPOTS', false)) {
             try {
                 $spots = Inscription::where('type', InscriptionTypeEnum::PRESENCIAL)->count();
-            dd('Current PRESENCIAL inscriptions count:', $spots);
+
+                dd([
+                    'All inscriptions' => Inscription::count(),
+                    'Types in database' => Inscription::select('type')
+                        ->distinct()
+                        ->pluck('type'),
+                    'Presencial enum' => InscriptionTypeEnum::PRESENCIAL,
+                    ]);
+
                 if ($spots >= env('PRESENCIAL_SPOTS')) {
                     session()->flash('msg', 'Lo sentimos, no hay más cupos disponibles para la inscripción presencial.');
                     return redirect('/simple_inscription');
@@ -44,7 +48,7 @@ class SimpleInscriptionController extends Controller
                 Log::error("Error checking presencial spots: ".$th);
             }
         }
-   dd('PRESENCIAL_SPOTS environment variable:', env('PRESENCIAL_SPOTS', false));
+
         $validated_data = $request->validated();
 
         $clean_name = preg_replace('/[^A-Za-z0-9\-]/', '_', $request->get('name'));
