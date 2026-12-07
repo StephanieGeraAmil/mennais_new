@@ -112,6 +112,8 @@ public function joinStore(Request $request, $id)
 
     ]);
 
+       
+
     try {
         DB::transaction(function () use ($group, $validated_data, $request) {
             Log::info("Decrementing type: {$validated_data['type']} for group {$group->id}");
@@ -212,8 +214,47 @@ public function joinStore(Request $request, $id)
 
     {
         try{
-             Log::info('********************************************************');
-                  DB::beginTransaction();
+        //checking is there are spots available for the selected presencial inscriptions
+         if (Arr::get($validated_data, 'quantity_hybrid',0)>0  && env('PRESENCIAL_SPOTS', false)) {
+            try {
+                 // Individual presencial inscriptions
+                $individualSpots = Inscription::where(
+                    'type',
+                    InscriptionTypeEnum::HIBRIDO->value
+                )->count();
+
+                // Hybrid spots purchased through group inscriptions
+                $groupSpots = GroupInscription::sum('quantity_hybrid_avaiable');
+           
+                // Total occupied spots
+                $occupiedSpots = $individualSpots + $groupSpots;
+
+                // Maximum capacity
+                $maxSpots =env('PRESENCIAL_SPOTS');
+         
+                if ($occupiedSpots >= $maxSpots) {
+                    session()->flash(
+                        'msg',
+                        'Lo sentimos, no hay más cupos disponibles para e evento presencial.'
+                    );
+
+                    return redirect('/simple_inscription');
+                }else if ($occupiedSpots + Arr::get($validated_data, 'quantity_hybrid',0) > $maxSpots) {
+                    session()->flash(
+                        'msg',
+                        'Lo sentimos, no hay suficientes cupos disponibles para la cantidad de inscripciones completas solicitadas.'
+                    );
+
+                    return redirect('/simple_inscription');
+                }
+
+            } catch (\Throwable $th) {
+                Log::error("Error checking presencial spots: ".$th);
+            }
+        }
+
+        Log::info('********************************************************');
+        DB::beginTransaction();
         $validated_data = $request->all();
         /**
         * Create Payment
@@ -228,15 +269,16 @@ public function joinStore(Request $request, $id)
             'reference'=>$validated_data['payment_ref'] ?? ""
         ]);
         
-              if (!$payment) {
+        if (!$payment) {
             throw new \Exception('Error al crear el registro de pago.');
         }
-        /**
+         /**
         * Create Grupal inscription
         */
-        // $code_group_insc = $this->codeGenerator();
-          $code_hybrid = $this->codeGenerator(1);
-    $code_remote = $this->codeGenerator(2);
+        $code_hybrid = $this->codeGenerator(1);
+        $code_remote = $this->codeGenerator(2);
+
+
         $group_inscription = GroupInscription::create([
             'name'=>$validated_data['name'],
             'email'=>$validated_data['email'],
@@ -283,14 +325,14 @@ public function joinStore(Request $request, $id)
         }        
         // return redirect($group_inscription->getUrl());        
         return redirect()->back()->with('msg', 'Inscripción realizada con éxito');
- } catch (\Throwable $e) {
-        DB::rollBack(); // ❌ Roll back everything
-        Log::error('Error creating group inscription: '.$e->getMessage());
+        } catch (\Throwable $e) {
+                DB::rollBack(); // ❌ Roll back everything
+                Log::error('Error creating group inscription: '.$e->getMessage());
 
-        return redirect()->back()
-            ->withErrors(['error' => 'Ocurrió un error: '.$e->getMessage()])
-            ->withInput();
-    }
+                return redirect()->back()
+                    ->withErrors(['error' => 'Ocurrió un error: '.$e->getMessage()])
+                    ->withInput();
+            }
     }
 
 
