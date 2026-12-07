@@ -231,18 +231,22 @@ public function joinStore(Request $request, $id)
 
                 // Maximum capacity
                 $maxSpots =env('PRESENCIAL_SPOTS');
+                 // Remaining spots
+                $remainingSpots = $maxSpots - $occupiedSpots;  
+                $requestedSpots = (int) Arr::get($validated_data, 'quantity_hybrid', 0); 
          
-                if ($occupiedSpots >= $maxSpots) {
+                if ($remainingSpots <= 0) {
                     session()->flash(
                         'msg',
                         'Lo sentimos, no hay más cupos disponibles para e evento presencial.'
                     );
 
                     return redirect('/simple_inscription');
-                }else if ($occupiedSpots + Arr::get($validated_data, 'quantity_hybrid',0) > $maxSpots) {
+                }else if ($requestedSpots > $remainingSpots) {
                     session()->flash(
                         'msg',
-                        'Lo sentimos, no hay suficientes cupos disponibles para la cantidad de inscripciones completas solicitadas.'
+                        'Lo sentimos, solo quedan ' . max(0, $remainingSpots) .
+                        ' cupos presenciales disponibles.'
                     );
 
                     return redirect('/simple_inscription');
