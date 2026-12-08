@@ -120,7 +120,7 @@ Admin Panel
                                     @empty
                                     <tr>
                                         <td colspan="3">
-                                            No hay usuarios registrados.
+                                            No hay inscripciones grupales registrados.
                                         </td>
                                     </tr>
                                     @endforelse    
