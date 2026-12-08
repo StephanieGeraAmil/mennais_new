@@ -15,7 +15,7 @@
     </section>
     @endif
 
-    @if (session:has('error'))
+    @if (Session:has('error'))
     <div class="alert alert-danger">
         <section
             class="u-clearfix u-palette-2-light-2 u-section-4"
