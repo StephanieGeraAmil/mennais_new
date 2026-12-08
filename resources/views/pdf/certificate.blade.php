@@ -61,7 +61,7 @@
   
     </div> --}}
      <div style="width:85%;margin-left:80px; margin-top:10px;text-align:center;">
-       Ha participado de PROEDUCAR 2027 - EDUCAR DESDE EL CUIDADO:<BR/> El bienestar como Derecho Humano <BR/>organizado por AUDEC, el día 18 de febrero de 2026 de 8:15 a 17:15 h.
+       Ha participado de PROEDUCAR 2027 - EDUCAR DESDE EL CUIDADO:<BR/> El bienestar como Derecho Humano <BR/>organizado por AUDEC, el día 18 de febrero de 2026 de 8:00 a 17:00 h.
  
     </div>
 </body>

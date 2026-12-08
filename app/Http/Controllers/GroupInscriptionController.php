@@ -125,7 +125,7 @@ public function joinStore(Request $request, $id)
                     throw new \Exception('Código de inscripción completa incorrecto.');
                 }
                 if ($lockedGroup->quantity_hybrid_avaiable <= 0) {
-                    throw new \Exception('No quedan cupos híbridos disponibles.');
+                    throw new \Exception('No quedan cupos para inscripción completa disponibles.');
                 }
                 $lockedGroup->decrement('quantity_hybrid_avaiable', 1);
             } else {
@@ -238,15 +238,15 @@ public function joinStore(Request $request, $id)
          
                 if ($remainingSpots <= 0) {
                     session()->flash(
-                        'msg',
+                        'error',
                         'Lo sentimos, no hay más cupos disponibles para el evento presencial.'
                     );
 
                     return redirect('/group_inscription');
                 }else if ($requestedSpots > $remainingSpots) {
                     session()->flash(
-                        'msg',
-                        'Lo sentimos, solo quedan ' . max(0, $remainingSpots) .
+                        'error',
+                        'Lo sentimos,no se realizo la inscripción porque solo quedan ' . max(0, $remainingSpots) .
                         ' cupos para el evento presencial.'
                     );
 
