@@ -14,6 +14,22 @@
             </div>
     </section>
     @endif
+
+    @if (session:has('error'))
+    <div class="alert alert-danger">
+        <section
+            class="u-clearfix u-palette-2-light-2 u-section-4"
+            id="block-7"
+        >
+            <div class="u-clearfix u-sheet u-sheet-1">
+                         
+                           <h5 class="u-text u-text-default u-text-1">{!! Session::get('error') !!}</h5>
+                              
+                        
+             </div>
+        </section>
+    </div>
+@endif
     @if ($errors->any())
         <section
             class="u-clearfix u-palette-2-light-2 u-section-4"

@@ -54,7 +54,7 @@ class SimpleInscriptionController extends Controller
                 // ]);
                 if ($occupiedSpots >= $maxSpots) {
                     session()->flash(
-                        'msg',
+                        'error',
                         'Lo sentimos, no hay más cupos disponibles.'
                     );
 
