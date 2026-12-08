@@ -156,7 +156,7 @@ Admin Panel
                                     </tr>                                    
                                     @empty
                                     <tr>
-                                        <td colspan="3">
+                                        <td colspan="5">
                                             No hay inscripciones registradas.
                                         </td>
                                     </tr>
